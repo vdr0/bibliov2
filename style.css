@@ -1,0 +1,408 @@
+/* ===========================================================
+   MA BIBLIOTHÈQUE — styles
+   Palette « salle de lecture » : fond vert nuit, fiches couleur
+   parchemin, accents laiton / tampon rouge / sauge.
+   Le badge de statut est pensé comme un tampon de bibliothèque.
+   =========================================================== */
+
+:root {
+  /* Couleurs */
+  --vert-nuit: #1b2620;
+  --vert-nuit-clair: #253730;
+  --vert-nuit-plus-clair: #2f4239;
+  --parchemin: #f2e8d3;
+  --parchemin-ombre: #e2d3ac;
+  --laiton: #c1954a;
+  --laiton-sombre: #a67b39;
+  --tampon: #a8402c;
+  --sauge: #6f9877;
+  --sauge-texte: #3f6a49;
+  --encre: #2a2318;
+  --encre-pale: #5a5140;
+  --brume: #d9dfd2;
+  --brume-douce: #8fa091;
+
+  /* Typographie */
+  --police-titre: 'Source Serif 4', Georgia, serif;
+  --police-accent: 'Special Elite', 'Courier New', monospace;
+  --police-corps: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Divers */
+  --rayon: 14px;
+  --rayon-petit: 8px;
+  --ombre: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --ombre-legere: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --transition: 180ms ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--vert-nuit);
+  color: var(--brume);
+  font-family: var(--police-corps);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--police-titre); font-weight: 600; margin: 0; }
+button, input, textarea { font-family: inherit; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  background: linear-gradient(180deg, var(--vert-nuit-clair), var(--vert-nuit) 85%);
+  padding: 48px 32px 0;
+}
+
+.entete-contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 36px;
+}
+
+.entete-titre h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  color: var(--parchemin);
+  letter-spacing: 0.01em;
+}
+
+.entete-sous-titre {
+  margin: 8px 0 0;
+  color: var(--brume-douce);
+  font-size: 0.95rem;
+}
+
+/* Étagère décorative : silhouette de dos de livres, générée en JS */
+.etagere {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 46px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.dos { flex: 1 0 auto; width: 10px; border-radius: 3px 3px 0 0; opacity: 0.85; }
+.dos:nth-child(6n+1) { height: 46px; background: var(--laiton); }
+.dos:nth-child(6n+2) { height: 30px; background: var(--tampon); }
+.dos:nth-child(6n+3) { height: 38px; background: var(--sauge); }
+.dos:nth-child(6n+4) { height: 24px; background: var(--parchemin-ombre); }
+.dos:nth-child(6n+5) { height: 42px; background: var(--brume-douce); }
+.dos:nth-child(6n+6) { height: 33px; background: var(--laiton-sombre); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: var(--rayon-petit);
+  border: none;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.97); }
+.btn-laiton { background: var(--laiton); color: #241a0c; }
+.btn-laiton:hover { background: #d1a55c; box-shadow: var(--ombre-legere); }
+.btn-discret { background: transparent; color: var(--brume); border: 1px solid var(--brume-douce); }
+.btn-discret:hover { border-color: var(--laiton); color: var(--laiton); }
+
+/* boutons "discrets" quand ils apparaissent sur fond clair (dans les modales) */
+.modal .btn-discret { color: var(--encre); border-color: var(--parchemin-ombre); }
+.modal .btn-discret:hover { border-color: var(--tampon); color: var(--tampon); }
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  line-height: 1;
+  color: var(--encre-pale);
+  transition: background var(--transition), transform var(--transition), color var(--transition);
+}
+.btn-icon:hover { background: rgba(0, 0, 0, 0.06); color: var(--encre); transform: translateY(-1px); }
+
+.btn-fermer {
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--encre-pale);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.btn-fermer:hover { background: rgba(0, 0, 0, 0.06); color: var(--tampon); }
+.btn-fermer-detail { position: absolute; top: 16px; right: 16px; z-index: 2; }
+
+/* ---------- Conteneur général ---------- */
+.conteneur { max-width: 1100px; margin: 0 auto; padding: 28px 32px 80px; }
+
+/* ---------- Barre de statistiques ---------- */
+.barre-stats { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.stat {
+  background: var(--vert-nuit-clair);
+  border: 1px solid var(--vert-nuit-plus-clair);
+  border-left: 3px solid var(--laiton);
+  border-radius: var(--rayon);
+  padding: 14px 22px;
+  display: flex;
+  flex-direction: column;
+  min-width: 130px;
+}
+.stat-dispo { border-left-color: var(--sauge); }
+.stat-pretes { border-left-color: var(--tampon); }
+.stat-valeur { font-family: var(--police-titre); font-size: 1.7rem; font-weight: 700; color: var(--laiton); }
+.stat-dispo .stat-valeur { color: var(--sauge); }
+.stat-pretes .stat-valeur { color: var(--tampon); }
+.stat-libelle { font-size: 0.78rem; color: var(--brume-douce); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ---------- Barre de recherche / filtres ---------- */
+.barre-controles { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; align-items: center; }
+.champ-recherche { flex: 1 1 240px; }
+#recherche {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--rayon-petit);
+  border: 1px solid var(--vert-nuit-plus-clair);
+  background: var(--vert-nuit-clair);
+  color: var(--brume);
+  font-size: 0.92rem;
+}
+#recherche::placeholder { color: var(--brume-douce); }
+#recherche:focus { outline: none; border-color: var(--laiton); }
+
+.filtres { display: flex; gap: 6px; background: var(--vert-nuit-clair); padding: 4px; border-radius: 10px; }
+.filtre-btn {
+  background: transparent;
+  border: none;
+  color: var(--brume-douce);
+  padding: 8px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+.filtre-btn:hover { color: var(--brume); }
+.filtre-btn.actif { background: var(--laiton); color: #241a0c; }
+
+/* ---------- Grille des livres ---------- */
+.grille-livres { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 22px; }
+
+.carte-livre {
+  background: var(--parchemin);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre-legere);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.carte-livre:hover { transform: translateY(-4px); box-shadow: var(--ombre); }
+
+.carte-image-wrap { position: relative; aspect-ratio: 2 / 3; background: var(--parchemin-ombre); }
+.carte-couverture { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carte-couverture-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--police-titre);
+  font-size: 2.4rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.carte-numero {
+  position: absolute; top: 8px; left: 8px;
+  font-family: var(--police-accent);
+  font-size: 0.65rem;
+  background: rgba(42, 35, 24, 0.75);
+  color: var(--parchemin);
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.03em;
+}
+
+.badge {
+  position: absolute; bottom: 8px; right: 8px;
+  font-family: var(--police-accent);
+  font-size: 0.68rem;
+  padding: 4px 9px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-4deg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(242, 232, 211, 0.9);
+}
+.badge-dispo { color: var(--sauge-texte); }
+.badge-prete { color: var(--tampon); }
+.badge-detail { position: static; }
+
+.carte-contenu { padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.carte-titre { font-size: 1rem; color: var(--encre); line-height: 1.25; }
+.carte-auteur { margin: 0; font-size: 0.82rem; color: var(--encre-pale); font-style: italic; }
+.carte-emprunteur { margin: 4px 0 0; font-size: 0.78rem; color: var(--tampon); }
+
+.carte-actions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  gap: 2px;
+  border-top: 1px dashed var(--parchemin-ombre);
+}
+
+/* ---------- État vide ---------- */
+.etat-vide { text-align: center; padding: 80px 20px; color: var(--brume-douce); }
+.etat-vide-titre { font-family: var(--police-titre); font-size: 1.4rem; color: var(--brume); margin-bottom: 6px; }
+.etat-vide-texte { margin: 0; }
+
+/* ---------- Modales ---------- */
+.fond-modal {
+  position: fixed; inset: 0;
+  background: rgba(15, 20, 17, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+.modal {
+  background: var(--parchemin);
+  color: var(--encre);
+  border-radius: var(--rayon);
+  max-width: 640px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 26px 28px 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+.modal-etroite { max-width: 400px; }
+.modal-detail { max-width: 720px; padding: 0; }
+
+.modal-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.modal-entete h2 { font-size: 1.3rem; }
+
+.form-grille { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+.form-colonne { display: flex; flex-direction: column; gap: 4px; }
+.form-colonne label { font-size: 0.8rem; font-weight: 600; color: var(--encre-pale); margin-top: 10px; }
+.form-colonne label:first-child { margin-top: 0; }
+.label-discret { font-weight: 500 !important; font-size: 0.75rem !important; color: var(--encre-pale); }
+.requis { color: var(--tampon); }
+
+.form-colonne input[type="text"],
+.form-colonne input[type="url"],
+.form-colonne input[type="date"],
+.form-colonne textarea {
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--parchemin-ombre);
+  background: #fffdf8;
+  color: var(--encre);
+  font-size: 0.9rem;
+  resize: vertical;
+  width: 100%;
+}
+.form-colonne input:focus, .form-colonne textarea:focus { outline: none; border-color: var(--laiton); }
+.form-colonne input[type="file"] { font-size: 0.8rem; }
+
+.apercu-couverture {
+  aspect-ratio: 2 / 3;
+  background: var(--parchemin-ombre);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  color: var(--encre-pale);
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+.apercu-couverture img { width: 100%; height: 100%; object-fit: cover; }
+
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+
+/* ---------- Détail d'un livre ---------- */
+.detail-grille { display: grid; grid-template-columns: 240px 1fr; }
+.detail-image-col { position: relative; background: var(--parchemin-ombre); min-height: 320px; }
+.detail-couverture { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.detail-couverture-placeholder {
+  width: 100%; height: 100%; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--police-titre); font-size: 4rem; color: rgba(255, 255, 255, 0.9);
+}
+.detail-info-col { padding: 32px 30px; }
+.detail-info-col h2 { font-size: 1.6rem; margin-bottom: 4px; }
+.detail-auteur { font-style: italic; color: var(--encre-pale); margin: 0; }
+
+.detail-badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+.detail-genre {
+  font-family: var(--police-accent);
+  font-size: 0.7rem;
+  background: var(--vert-nuit);
+  color: var(--parchemin);
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+
+.detail-info-col h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--encre-pale); margin-bottom: 6px; }
+.detail-resume { white-space: pre-wrap; line-height: 1.6; color: var(--encre); font-size: 0.94rem; }
+
+.fiche-pret {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px dashed var(--tampon);
+  border-radius: 8px;
+  background: rgba(168, 64, 44, 0.06);
+  font-family: var(--police-accent);
+  font-size: 0.78rem;
+  color: var(--tampon);
+}
+.fiche-pret p { margin: 3px 0; }
+
+.detail-actions { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--laiton); color: #241a0c;
+  padding: 12px 22px; border-radius: 9px;
+  font-size: 0.88rem; font-weight: 600;
+  box-shadow: var(--ombre);
+  opacity: 0;
+  transition: opacity 250ms ease, transform 250ms ease;
+  z-index: 200;
+}
+.toast.toast-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Accessibilité ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--laiton);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .entete { padding: 32px 20px 0; }
+  .etagere { padding: 0 20px; }
+  .conteneur { padding: 22px 18px 60px; }
+  .form-grille { grid-template-columns: 1fr; }
+  .detail-grille { grid-template-columns: 1fr; }
+  .detail-image-col { min-height: 240px; }
+  .barre-controles { flex-direction: column; align-items: stretch; }
+  .filtres { justify-content: space-between; }
+  .filtre-btn { flex: 1; text-align: center; }
+}

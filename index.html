@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Bibliothèque — gestion de livres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="entete-contenu">
+    <div class="entete-titre">
+      <h1>Ma Bibliothèque</h1>
+      <p class="entete-sous-titre">Ajoutez vos livres, suivez vos prêts, retrouvez vos résumés en un clic</p>
+    </div>
+    <button id="btn-ajouter" class="btn btn-laiton" type="button">＋ Ajouter un livre</button>
+  </div>
+  <div class="etagere" id="etagere" aria-hidden="true"></div>
+</header>
+
+<div class="conteneur">
+
+  <section class="barre-stats" aria-label="Statistiques de la bibliothèque">
+    <div class="stat">
+      <span class="stat-valeur" id="stat-total">0</span>
+      <span class="stat-libelle">livres au catalogue</span>
+    </div>
+    <div class="stat stat-dispo">
+      <span class="stat-valeur" id="stat-dispo">0</span>
+      <span class="stat-libelle">disponibles</span>
+    </div>
+    <div class="stat stat-pretes">
+      <span class="stat-valeur" id="stat-pretes">0</span>
+      <span class="stat-libelle">prêtés</span>
+    </div>
+  </section>
+
+  <section class="barre-controles">
+    <div class="champ-recherche">
+      <input type="search" id="recherche" placeholder="Rechercher un titre ou un auteur…" aria-label="Rechercher un livre">
+    </div>
+    <div class="filtres" role="group" aria-label="Filtrer par statut">
+      <button class="filtre-btn actif" data-filtre="tous" type="button">Tous</button>
+      <button class="filtre-btn" data-filtre="disponible" type="button">Disponibles</button>
+      <button class="filtre-btn" data-filtre="prete" type="button">Prêtés</button>
+    </div>
+  </section>
+
+  <main>
+    <div id="grille-livres" class="grille-livres"></div>
+    <div id="etat-vide" class="etat-vide" hidden>
+      <p class="etat-vide-titre">Le rayon est vide</p>
+      <p class="etat-vide-texte">Ajoutez votre premier livre pour commencer votre catalogue.</p>
+    </div>
+  </main>
+
+</div>
+
+<!-- Modale : ajout / modification d'un livre -->
+<div id="modal-form" class="fond-modal" hidden>
+  <div class="modal" role="dialog" aria-labelledby="modal-form-titre" aria-modal="true">
+    <div class="modal-entete">
+      <h2 id="modal-form-titre">Ajouter un livre</h2>
+      <button class="btn-fermer" id="fermer-modal-form" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <form id="form-livre" novalidate>
+      <div class="form-grille">
+        <div class="form-colonne">
+          <label for="input-titre">Titre <span class="requis">*</span></label>
+          <input type="text" id="input-titre" required maxlength="200">
+
+          <label for="input-auteur">Auteur <span class="requis">*</span></label>
+          <input type="text" id="input-auteur" required maxlength="150">
+
+          <label for="input-genre">Genre</label>
+          <input type="text" id="input-genre" placeholder="Roman, science-fiction, essai…" maxlength="80">
+
+          <label for="input-resume">Résumé</label>
+          <textarea id="input-resume" rows="6" placeholder="Quelques lignes sur l'histoire…" maxlength="2000"></textarea>
+        </div>
+        <div class="form-colonne form-colonne-couverture">
+          <label>Couverture</label>
+          <div class="apercu-couverture" id="apercu-couverture">
+            <span id="apercu-texte">Aucune image</span>
+            <img id="apercu-image" alt="Aperçu de la couverture" hidden>
+          </div>
+          <label for="input-cover-url" class="label-discret">URL de l'image</label>
+          <input type="url" id="input-cover-url" placeholder="https://…">
+          <label for="input-cover-file" class="label-discret">ou importer depuis l'ordinateur</label>
+          <input type="file" id="input-cover-file" accept="image/*">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-discret" id="annuler-form">Annuler</button>
+        <button type="submit" class="btn btn-laiton" id="valider-form">Ajouter le livre</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modale : détail d'un livre -->
+<div id="modal-detail" class="fond-modal" hidden>
+  <div class="modal modal-detail" role="dialog" aria-modal="true">
+    <button class="btn-fermer btn-fermer-detail" id="fermer-modal-detail" type="button" aria-label="Fermer">✕</button>
+    <div id="detail-contenu"></div>
+  </div>
+</div>
+
+<!-- Modale : prêter un livre -->
+<div id="modal-pret" class="fond-modal" hidden>
+  <div class="modal modal-etroite" role="dialog" aria-labelledby="titre-modal-pret" aria-modal="true">
+    <div class="modal-entete">
+      <h2 id="titre-modal-pret">Prêter ce livre</h2>
+      <button class="btn-fermer" id="fermer-modal-pret" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <form id="form-pret" novalidate>
+      <label for="input-emprunteur">Nom de l'emprunteur <span class="requis">*</span></label>
+      <input type="text" id="input-emprunteur" required maxlength="100" placeholder="Qui emprunte ce livre ?">
+      <label for="input-date-pret">Date du prêt</label>
+      <input type="date" id="input-date-pret">
+      <div class="form-actions">
+        <button type="button" class="btn btn-discret" id="annuler-pret">Annuler</button>
+        <button type="submit" class="btn btn-laiton">Confirmer le prêt</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
